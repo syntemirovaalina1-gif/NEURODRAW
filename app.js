@@ -2,8 +2,10 @@ const canvas = document.getElementById('drawCanvas');
 const ctx = canvas.getContext('2d');
 const $ = id => document.getElementById(id);
 
-const words = ['Человек','Дом','Солнце','Дерево','Рыба',
-'Машина','Облако','Цветок','Чашка','Звезда'];
+const words = [
+  'Дом', 'Солнце', 'Дерево', 'Рыба', 'Машина',
+  'Облако', 'Цветок', 'Чашка', 'Звезда', 'Кошка'
+];
 
 let round = 0, score = 0, correct = 0, attempts = 0;
 let seconds = 20, timerId = null;
