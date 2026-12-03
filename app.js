@@ -14,12 +14,42 @@ let strokes = [], currentStroke = [], roundDone = false;
 let classifier = null, modelReady = false;
 
 const translations = {
-  'person':'Человек','human':'Человек',
-  'house':'Дом','sun':'Солнце','tree':'Дерево',
-  'fish':'Рыба','car':'Машина','cloud':'Облако',
-  'flower':'Цветок','cup':'Чашка','star':'Звезда',
-  'coffee cup':'Чашка','mug':'Чашка'
+  'house': 'Дом',
+  'home': 'Дом',
+  'sun': 'Солнце',
+  'tree': 'Дерево',
+  'palm tree': 'Пальма',
+  'fish': 'Рыба',
+  'car': 'Машина',
+  'automobile': 'Машина',
+  'cloud': 'Облако',
+  'flower': 'Цветок',
+  'rose': 'Роза',
+  'cup': 'Чашка',
+  'coffee cup': 'Чашка',
+  'mug': 'Кружка',
+  'star': 'Звезда',
+  'cat': 'Кошка',
+  'dog': 'Собака',
+  'bird': 'Птица',
+  'face': 'Лицо',
+  'smiley face': 'Улыбающееся лицо',
+  'apple': 'Яблоко',
+  'banana': 'Банан',
+  'carrot': 'Морковь',
+  'bicycle': 'Велосипед',
+  'airplane': 'Самолёт',
+  'house plant': 'Комнатное растение'
 };
+
+function translate(label) {
+  const key = String(label || '')
+    .toLowerCase()
+    .trim()
+    .replace(/^(a|an|the)\s+/, '');
+
+  return translations[key] || 'Другой рисунок';
+}
 
 function translate(label) {
   let key = label.toLowerCase().replace(/^the /,'').trim();
